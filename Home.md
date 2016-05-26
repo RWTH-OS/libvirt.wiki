@@ -4,4 +4,4 @@ Useful Links:
 
 [Setup](Setup)
 
-[Setup](Configuration)
+[Configuration](Configuration)

@@ -7,6 +7,9 @@ configure bridge br0:
 disable NetworkManager,
 enable network.service
 
+
+**Note:** Finding the right LXC, criu  and Kernel versions is crucial, as missing features in non-matching versions may render criu unusable. It is a good idea to keep to the versions provided in your distributions package manager. Definately working are criu version 2.2, LXC version 2.0.0 and Kernel 4.4.4 (Tested on Fedora 23).
+
 install lxc:
 -------------
 RPM dependencies:

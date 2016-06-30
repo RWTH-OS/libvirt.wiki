@@ -9,7 +9,12 @@ enable network.service
 
 
 **Note:** Finding the right LXC, criu  and Kernel versions is crucial, as missing features in non-matching versions may render criu unusable. It is a good idea to keep to the versions provided in your distributions package manager. Definately working are criu version 2.2, LXC version 2.0.0 and Kernel 4.4.4 (Tested on Fedora 23).
-
+You also may have to add the following to the LXC config file (as per [https://criu.org/LXC](https://criu.org/LXC))
+```
+lxc.console = none
+lxc.tty = 0
+lxc.cgroup.devices.deny = c 5:1 rwm
+```
 install lxc:
 -------------
 RPM dependencies:

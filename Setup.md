@@ -102,5 +102,7 @@ no fix yet; restore process needs to be reparented to init so that it gets prope
 
 criu failes with too many fds:
 ulimit -n 102400
-(should be fixed with criu 2.1)
+this is also a fix for several different error criu produces when dumping a large container
+(should be fixed with criu 2.1 -> it wasn't)
+
 

@@ -6,4 +6,4 @@ Useful Links:
 
 [Configuration](Configuration)
 
-[How to Debug](Debug)
+[How to Debug](How to Debug)

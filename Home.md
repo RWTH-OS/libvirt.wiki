@@ -5,3 +5,5 @@ Useful Links:
 [Setup](Setup)
 
 [Configuration](Configuration)
+
+[How to Debug](Debug)

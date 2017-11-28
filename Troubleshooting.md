@@ -15,7 +15,7 @@ Be sure to source the set_environment.sh script.
 Does libvirtd run?
 -------------
 Check if libvirtd runs, e.g., with `pgrep -a libvirtd`.
-Also, is the correct libvirtd executable running (in path <install-dir>)?
+Also, is the correct libvirtd executable running (in path `<install-dir>`)?
 In order to start libvirtd run:
 ```
 # <install-dir>/bin/set_environment.sh -d

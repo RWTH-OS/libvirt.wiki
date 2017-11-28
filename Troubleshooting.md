@@ -7,7 +7,7 @@ sudo -i
 
 Correct environment vars?
 -------------
-Be sure to source the set_environment.sh script.
+Be sure to source the `set_environment.sh` script.
 ```
 # . <install-dir>/bin/set_environment.sh
 ```

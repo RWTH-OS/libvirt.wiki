@@ -49,9 +49,12 @@ python-ipaddr
 libbsd
 libcap-devel
 ```
+
+Replace `<version>` with a version tag like `v3.6`.
 ```
 git clone https://github.com/xemul/criu
 cd criu
+git checkout <version>
 make
 cp criu/criu <prefix>/sbin
 ```
@@ -72,7 +75,7 @@ nc
 ```
 cp set_environment.sh <prefix>/bin/
 . <prefix>/bin/set_environment.sh
-git clone git@zerberus.eonerc.rwth-aachen.de:projects/libvirt.git
+git clone git@github.com:RWTH-OS/libvirt.git
 cd libvirt
 ./autogen.sh --disable-expensive-tests --with-lxctools --without-apparmor --without-selinux --without-xen --without-openvz --without-vmware --without-phyp --without-xenapi --without-lbxl --without-vbox --without-lxc --without-hyperv --without-esy --without-parallels --without-storage-lvm --without-storage-iscsi --without-storage-mpath --without-storage-disk --without-storage-rbd --without-storage-sheepdog --without-storage-gluster --without-storage-zfs --without-test-suite --prefix <prefix>
 make && make install

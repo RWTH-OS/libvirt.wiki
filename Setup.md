@@ -24,13 +24,19 @@ gnupg
 libcap
 libcap-devel
 ```
+
+Replace `<version>` with a version tag like `lxc-2.0.9`.
 ```
 git clone https://github.com/lxc/lxc.git
 cd lxc
+git checkout <version>
 ./autogen.sh
 ./configure --prefix=<prefix> --enable-configpath-log
 make && make install
 ```
+
+Also, `git@github.com:timohl/lxc.git` in branch `lxctools` contains `lxc-2.0.8` with a commit that might be required (not sure yet).
+
 install criu:
 --------------
 https://criu.org/Installation
@@ -93,6 +99,10 @@ set network interface to bridge br0
 e.g. via
 ```
 virsh edit <container-name>
+```
+or if virsh reports an error:
+```
+vim <prefix>/var/lib/lxc/<container-name>/config
 ```
 Bugs:
 -------

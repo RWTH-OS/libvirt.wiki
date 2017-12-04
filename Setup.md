@@ -74,11 +74,8 @@ cp set_environment.sh <prefix>/bin/
 . <prefix>/bin/set_environment.sh
 git clone git@zerberus.eonerc.rwth-aachen.de:projects/libvirt.git
 cd libvirt
-./autogen.sh
-./configure --disable-expensive-tests --with-lxctools --without-apparmor --without-selinux --without-xen --without-openvz --without-vmware --without-phyp --without-xenapi --without-lbxl --without-vbox --without-lxc --without-hyperv --without-esy --without-parallels --without-storage-lvm --without-storage-iscsi --without-storage-mpath --without-storage-disk --without-storage-rbd --without-storage-sheepdog --without-storage-gluster --without-storage-zfs --without-test-suite --prefix <prefix>
+./autogen.sh --disable-expensive-tests --with-lxctools --without-apparmor --without-selinux --without-xen --without-openvz --without-vmware --without-phyp --without-xenapi --without-lbxl --without-vbox --without-lxc --without-hyperv --without-esy --without-parallels --without-storage-lvm --without-storage-iscsi --without-storage-mpath --without-storage-disk --without-storage-rbd --without-storage-sheepdog --without-storage-gluster --without-storage-zfs --without-test-suite --prefix <prefix>
 make && make install
-cp copysrv.sh <prefix>/bin/
-cp copyclient.sh <prefix>/bin/
 cp libvirtd-notls.conf <prefix>/etc/libvirt/
 ```
 create container:
@@ -105,4 +102,31 @@ ulimit -n 102400
 this is also a fix for several different error criu produces when dumping a large container
 (should be fixed with criu 2.1 -> it wasn't)
 
+set_environment.sh
+```
+#!/bin/sh
 
+LIBVIRTD_INSTALL_PATH="<prefix>"
+
+echo -n "Setting environment variables ... "
+export LIBVIRT_DEFAULT_URI="lxctools:///"
+export PATH="$LIBVIRTD_INSTALL_PATH/bin:$LIBVIRTD_INSTALL_PATH/sbin:${PATH}"
+export LD_LIBRARY_PATH="$LIBVIRTD_INSTALL_PATH/lib:${LD_LIBRARY_PATH}"
+export LIBRARY_PATH="${LD_LIBRARY_PATH}"
+export C_INCLUDE_PATH="$LIBVIRTD_INSTALL_PATH/include:${C_INCLUDE_PATH}"
+export CPLUS_INCLUDE_PATH="$LIBVIRTD_INSTALL_PATH/include:${CPLUS_INCLUDE_PATH}"
+export EDITOR=vim
+echo "done"
+
+if [[ $1 == '-d' ]]; then
+   # Make sure only root can run our script
+   if [[ $EUID -ne 0 ]]; then
+       echo "Libvirt Daemon may only be started as root" 1>&2
+   else    
+       echo "Starting the libvirt daemon ... "
+       ${LIBVIRTD_INSTALL_PATH}/sbin/libvirtd -l -d -p /var/run/libvirtd.pid -f ${LIBVIRTD_INSTALL_PATH}/etc/libvirt/libvirtd-notls.conf
+       ulimit -n 102400
+       echo "done"
+   fi
+fi
+```

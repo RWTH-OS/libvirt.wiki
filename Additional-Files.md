@@ -1,4 +1,4 @@
-<prefix>/bin/set_environment.sh
+`<prefix>/bin/set_environment.sh`
 
 ```
 #!/bin/sh
@@ -28,7 +28,8 @@ if [[ $1 == '-d' ]]; then
 fi
 ```
 
-<prefix>/etc/libvirt/libvirtd-notls.conf
+`<prefix>/etc/libvirt/libvirtd-notls.conf`
+
 ```
 # Master libvirt daemon configuration file
 #

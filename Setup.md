@@ -78,6 +78,9 @@ cd libvirt
 make && make install
 cp libvirtd-notls.conf <prefix>/etc/libvirt/
 ```
+For `set_environment.sh` and `libvirtd-notls.conf` see [Additional Files](Additional-Files)
+
+
 create container:
 ---------------------
 ```
@@ -101,32 +104,3 @@ criu failes with too many fds:
 ulimit -n 102400
 this is also a fix for several different error criu produces when dumping a large container
 (should be fixed with criu 2.1 -> it wasn't)
-
-set_environment.sh
-```
-#!/bin/sh
-
-LIBVIRTD_INSTALL_PATH="<prefix>"
-
-echo -n "Setting environment variables ... "
-export LIBVIRT_DEFAULT_URI="lxctools:///"
-export PATH="$LIBVIRTD_INSTALL_PATH/bin:$LIBVIRTD_INSTALL_PATH/sbin:${PATH}"
-export LD_LIBRARY_PATH="$LIBVIRTD_INSTALL_PATH/lib:${LD_LIBRARY_PATH}"
-export LIBRARY_PATH="${LD_LIBRARY_PATH}"
-export C_INCLUDE_PATH="$LIBVIRTD_INSTALL_PATH/include:${C_INCLUDE_PATH}"
-export CPLUS_INCLUDE_PATH="$LIBVIRTD_INSTALL_PATH/include:${CPLUS_INCLUDE_PATH}"
-export EDITOR=vim
-echo "done"
-
-if [[ $1 == '-d' ]]; then
-   # Make sure only root can run our script
-   if [[ $EUID -ne 0 ]]; then
-       echo "Libvirt Daemon may only be started as root" 1>&2
-   else    
-       echo "Starting the libvirt daemon ... "
-       ${LIBVIRTD_INSTALL_PATH}/sbin/libvirtd -l -d -p /var/run/libvirtd.pid -f ${LIBVIRTD_INSTALL_PATH}/etc/libvirt/libvirtd-notls.conf
-       ulimit -n 102400
-       echo "done"
-   fi
-fi
-```

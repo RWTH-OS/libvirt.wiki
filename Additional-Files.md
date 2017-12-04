@@ -3,7 +3,7 @@
 ```
 #!/bin/sh
 
-LIBVIRTD_INSTALL_PATH="/home/ohliger/work/cluster/libvirt-2.0.0-lxctools"
+LIBVIRTD_INSTALL_PATH="<prefix>"
 
 echo -n "Setting environment variables ... "
 export LIBVIRT_DEFAULT_URI="lxctools:///"

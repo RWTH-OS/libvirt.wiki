@@ -55,7 +55,7 @@ Criu might fail to dump the container with the following error in `<install-dir>
 (01.799115) mnt:        148: 37:/3 @ ./dev/lxc/tty4
 (01.799127) Error (criu/tty.c:2306): tty: Unable to find a master for /3
 ```
-Then you have to add the following to the LXC config file (<install-dir>/var/lib/lxc/<cont_name>/config) (as per [https://criu.org/LXC](https://criu.org/LXC)):
+Then you have to add the following to the LXC config file (`<install-dir>/var/lib/lxc/<cont_name>/config`) (as per [https://criu.org/LXC](https://criu.org/LXC)):
 ```
 # hax for criu
 lxc.console = none

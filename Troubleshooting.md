@@ -57,6 +57,7 @@ Criu might fail to dump the container with the following error in `<prefix>/var/
 ```
 Then you have to add the following to the LXC config file (as per [https://criu.org/LXC](https://criu.org/LXC)):
 ```
+# hax for criu
 lxc.console = none
 lxc.tty = 0
 lxc.cgroup.devices.deny = c 5:1 rwm

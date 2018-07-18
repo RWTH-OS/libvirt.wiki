@@ -1,6 +1,5 @@
 `<prefix>/bin/set_environment.sh`
-
-**Be sure to replace \<prefix\> with your prefix path in the following file!**
+**Be sure to replace \<prefix\> with your prefix path in this file!**
 
 ```
 #!/bin/sh

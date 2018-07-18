@@ -92,6 +92,7 @@ For `set_environment.sh` and `libvirtd-notls.conf` see [Additional Files](Additi
 
 create container:
 ---------------------
+TODO: add config example and more throughout help for creating containers
 ```
 lxc-create -n <container-name> -t download
 ```
